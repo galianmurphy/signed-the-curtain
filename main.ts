@@ -1,16 +1,21 @@
-// Entry for make.fun "The Mosquito That Found You at 3 A.M.: One Line".
-// Writes exactly one funny line (<=100 chars, naming the time, the place
-// in the room, and where on the body it bit) to /output/entry.txt.
-// Locally: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Signed, The Curtain — a mosquito's 3 a.m. confession.
+// The bounty asks for one line naming the hour, the spot in the
+// room, and the place on the body that got bitten.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const line = `3 a.m., behind the bedroom curtain: your ankle slipped out of the blanket, so I signed it.`;
+const confession =
+  '3 a.m., behind the bedroom curtain: your ankle slipped out of the blanket, so I signed it.';
 
-if ([...line].length > 100) throw new Error(`line too long: ${[...line].length}`);
-if (line.includes('\n')) throw new Error('line must be one line');
+const characters = [...confession];
+if (characters.length > 100) {
+  throw new Error(`confession runs ${characters.length} characters, over the 100 cap`);
+}
+if (confession.includes('\n')) {
+  throw new Error('a confession is one line, never two');
+}
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), line + '\n', 'utf8');
-console.log(`wrote ${[...line].length} chars`);
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, 'entry.txt'), confession + '\n', 'utf8');
+console.log(`the curtain signed in ${characters.length} characters`);
